@@ -9,13 +9,13 @@ coverage/
 !.env.vps.example
 .DS_Store
 *.log
-# Evidence of real Kiro hook runs; must be in the public repo.
-!docs/evidence/kiro-hooks.log
+# Evidence logs in docs/evidence/ (real Kiro hook runs, render logs) must be in the public repo.
+!docs/evidence/*.log
 playwright-report/
 test-results/
 apps/web/.vite/
 backups/
-# Video/audio files and M21 Remotion generated audio / render cache
+# Video/audio files and M21/M28 Remotion generated inputs & render cache
 *.mp4
 *.mov
 *.webm
@@ -24,6 +24,9 @@ backups/
 *.m4v
 *.mp3
 submission/video/public/*.wav
+submission/video/public/vo/
+submission/video/public/footage/
+submission/video/public/stills/
 submission/video/out/
 # M22: the filled-in coturn config holds the TURN secret (only the .example is committed).
 deploy/coturn/turnserver.conf
