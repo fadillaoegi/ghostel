@@ -4,6 +4,12 @@
 
 Ghostel is a low-poly 3D haunted hotel in the browser. Guests build a costumed character, walk the candle-lit Grand Lobby and see every other guest move in realtime. No account needed. Built with [Kiro](https://kiro.dev) for Kiroween 2026.
 
+**28 milestones done** (see [docs/PROGRESS.md](docs/PROGRESS.md)). The app is live at [ghostel.fldev.co.id](https://ghostel.fldev.co.id) and passes 254 automated tests (138 shared + 12 web unit tests, 104 server integration tests on real PostgreSQL) plus 33 Playwright browser tests with fake microphone, camera and screen.
+
+**Current:** demo video (M28, Remotion) is rendered at 2:28 (under the 3-minute limit): 8 chapters with 3D motion, background music from Ghostel's own themes synthesized offline, burned-in subtitles, the real `.kiro/` folder and test counts in chapter 8, and the owner's voice-over. The video and subtitles are in `submission/`.
+
+For Kiroween 2026 (Devpost), entered in **Costume Contest**: the UI is 3D motion (React Three Fiber), floor themes are composed and played live with Web Audio, and the character builder mixes heads, hats and costumes from low-poly parts—all made in code from primitives, no model files.
+
 ![Two guests in the Grand Lobby](docs/evidence/screenshots/desktop-lobby-two-guests.png)
 
 ## What works now (milestones 1–14, 16 and 17)
@@ -14,7 +20,7 @@ Ghostel is a low-poly 3D haunted hotel in the browser. Guests build a costumed c
 - Desktop (WASD / arrow keys) and phone (virtual joystick) controls.
 - Rooms behind numbered doors: 1A–1D in the lobby, 2A–2F in the Hall of Portraits and 3A–3D in the Greenhouse, so friends can say "meet me at 2B". Each door's plaque shows its code, the room name (or "Vacant") and how many guests are inside, live; occupied doors stand ajar with light spilling out. Walk up and press E (or tap): a vacant door opens the create form for that door, a password door asks for the password, an open door lets you straight in. Leaving a room puts you back in front of its door. Rooms have a theme (crypt, haunted library, ballroom) and an access mode (open, locked, password). Each room is its own 3D scene and realtime channel, so outsiders never receive its chat or movement. Passwords are checked on the server against argon2id hashes and guessing is throttled. Guest rooms nobody used for 3 days are released so doors never run out.
 - Five floors connected by an elevator: the Grand Lobby, the Hall of Portraits (paintings whose eyes follow you, a costume runway and the Mirror of Costumes), the Moonlit Greenhouse (giant pumpkins that glow as you pass, a bubbling cauldron, fireflies), Ghoul's Diner (a canteen with a skeleton cook, a vampire waiter, a jukebox and lots of tables; order a snack at the counter and hold it for a minute so everyone sees it) and the Rooftop Graveyard (a huge moon, tombstones with honest epitaphs, and a lit night city far below with traffic, a river, a clock tower and a radio mast). Each floor is its own realtime channel with its own chat.
-- Tables for 2 and 4 on every floor: walk up to a chair and press E (or tap, or gamepad A) to sit. Everyone at the same table is in one call and the screen turns into a Zoom-like meeting: a tile per person with their costume badge or camera, a speaking glow, mic and camera buttons, and "Stand up". Only the guests at that table are connected.
+- Tables for 2 and 4 on every floor: walk up to a chair and press E (or tap, or gamepad A) to sit. Everyone at the same table is in one call, and the screen turns into a full-screen meeting laid out like Zoom: a gallery of tiles (costume badge or camera) with a speaking frame, Mute and Start Video, Participants, a meeting chat that only the people at the table see, and a red Leave. "Hotel" folds it to see the 3D world. Only the guests at that table are connected.
 - Rooms hold 2–8 guests (chosen when the room is created) and have a long table with that many chairs. The room's meeting is its long table: sit down to join the call and open the meeting view, stand up to leave it (M20).
 - Camera and microphone are off until you click them (peer-to-peer WebRTC, small video tiles).
 - Presentations in rooms: the owner presents directly, other guests ask and the owner allows or refuses. Share your screen (desktop browsers) or show PDF slides (up to 10 MB, kept in server memory only, rendered with pdf.js); the presenter turns the pages for everyone. A shared tab can include its sound (tick "Share tab audio"), for example a video, and every viewer has their own volume for it. Presenting happens at the long table: only seated guests can ask, present or watch. The presentation shows on the meeting stage (also when the meeting view is folded) and on the big screen in the 3D room. Standing up ends your presentation.
@@ -69,7 +75,7 @@ pnpm dev:lan      # web on https://<this-machine's-LAN-IP>:8109, API still on 12
 ## Checks
 ```sh
 pnpm typecheck
-pnpm test         # 138 shared + 12 web unit + 103 server integration tests (needs pnpm db:up)
+pnpm test         # 138 shared + 12 web unit + 104 server integration tests (needs pnpm db:up)
 pnpm test:e2e     # builds, resets ghostel_test, then 29 Playwright tests (fake microphone, camera and screen; short games)
 pnpm test:prod    # production build with NODE_ENV=production: secure cookie, headers, CSP
 pnpm build

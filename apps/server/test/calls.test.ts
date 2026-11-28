@@ -152,6 +152,44 @@ describe("table calls", () => {
     expect(JSON.stringify(d.s.messages)).not.toContain("cam-stream-1");
   });
 
+  it("meeting chat reaches only the call's members and is checked like chat (M27)", async () => {
+    const a = await connect(await guest("Ana"));
+    const b = await connect(await guest("Ben"));
+    const c = await connect(await guest("Cleo")); // standing in the lobby
+    const d = await connect(await guest("Dan")); // at another table
+    await sitAt(a, lobbyTable, 1);
+    await sitAt(b, lobbyTable, 0);
+    await sitAt(d, otherTable, 0);
+    await a.s.next("call", (m) => (m.call?.members.length ?? 0) === 2);
+
+    const mark = b.s.messages.length;
+    a.s.send({ t: "call_chat", text: "  just  between   us  " });
+    const got = await after(b.s, mark, "call_chat");
+    expect(got.msg).toMatchObject({ from: a.id, name: "Ana", text: "just between us" });
+    expect((await a.s.next("call_chat")).msg.text).toBe("just between us"); // echo to the sender
+    await settle();
+    for (const outsider of [c, d]) {
+      expect(outsider.s.messages.some((m) => m.t === "call_chat")).toBe(false);
+      expect(JSON.stringify(outsider.s.messages)).not.toContain("between us");
+    }
+    // Not a floor chat message, so no speech bubble anywhere.
+    expect(b.s.messages.some((m) => m.t === "chat" && m.msg.text === "just between us")).toBe(false);
+
+    // Not seated: a notice, never delivered.
+    const cMark = c.s.messages.length;
+    c.s.send({ t: "call_chat", text: "let me in" });
+    expect(await after(c.s, cMark, "notice")).toEqual({ t: "notice", message: "Sit at a table to use the meeting chat." });
+    await settle();
+    expect(JSON.stringify([...a.s.messages, ...b.s.messages, ...d.s.messages])).not.toContain("let me in");
+
+    // Same rules as chat: empty text is invalid, and the per-guest bucket applies.
+    const eMark = a.s.messages.length;
+    a.s.send({ t: "call_chat", text: "   " });
+    expect(await after(a.s, eMark, "error")).toMatchObject({ code: "chat_invalid" });
+    for (let i = 0; i < 12; i++) a.s.send({ t: "call_chat", text: `spam ${i}` });
+    expect(await after(a.s, eMark, "error", (m) => m.code === "chat_rate_limited")).toMatchObject({ code: "chat_rate_limited" });
+  });
+
   it("closing the tab or riding the elevator frees the seat and ends the call", async () => {
     const a = await connect(await guest("Ana"));
     const b = await connect(await guest("Ben"));

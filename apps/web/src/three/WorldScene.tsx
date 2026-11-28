@@ -340,9 +340,12 @@ export function WorldScene({
   doors,
   onStand,
   screen,
+  paused = false,
 }: {
   client: PresenceClient;
   place: Place;
+  /** M27: the full-screen meeting covers the hotel, so stop drawing it until the meeting is folded. */
+  paused?: boolean;
   /** Live door labels for the current floor. */
   doors: readonly DoorInfo[];
   /** Ask the server to stand us up (walking while seated). */
@@ -419,6 +422,7 @@ export function WorldScene({
     <div className="lobby-stage">
       <Canvas
         key={guard.canvasKey}
+        frameloop={paused ? "never" : "always"}
         className="lobby-canvas"
         dpr={dpr}
         camera={{ fov: 50, position: [0, 10, 18], near: 0.1, far: 320 }}

@@ -485,6 +485,9 @@ export class PresenceHub {
       case "signal":
         this.relaySignal(conn, msg.to, msg.data);
         break;
+      case "call_chat":
+        this.onCallChat(conn, msg.text);
+        break;
       case "present_request":
         this.presentRequest(conn, msg.mode);
         break;
@@ -992,6 +995,30 @@ export class PresenceHub {
     if (first) return;
     this.histories.clear();
     for (const c of this.conns.values()) this.send(c, { t: "chat_reset" });
+  }
+
+  /**
+   * M27: the meeting chat. Only the members of the sender's call receive it; it is never broadcast to the
+   * channel, never a speech bubble, and never stored (like Zoom's default, you see what is said while you are in).
+   */
+  private onCallChat(conn: Connection, raw: string): void {
+    if (!conn.callKey) {
+      // A click can race standing up: tell the guest, do not count it as invalid.
+      this.send(conn, { t: "notice", message: "Sit at a table to use the meeting chat." });
+      return;
+    }
+    const text = validateChat(raw);
+    if (!text.ok) {
+      this.send(conn, { t: "error", code: "chat_invalid", message: text.message });
+      return this.rejectInvalid(conn);
+    }
+    if (!this.takeChatToken(conn.guestId)) {
+      this.send(conn, { t: "error", code: "chat_rate_limited", message: "Slow down, the ghosts can't read that fast." });
+      return;
+    }
+    const msg: ChatMessage = { id: (++this.chatSeq).toString(36), from: conn.publicId, name: conn.profile.name, text: text.value, at: this.opts.clock() };
+    const payload = JSON.stringify({ t: "call_chat", msg } satisfies ServerMessage);
+    for (const c of this.callMembers(conn.callKey)) this.sendRaw(c, payload);
   }
 
   private onChat(conn: Connection, raw: string): void {

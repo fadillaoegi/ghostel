@@ -1,0 +1,85 @@
+# 2026-11-28 11:24:02 +0700 — load: 2.23 2.65 3.30 — $ pnpm exec playwright test e2e/voice.spec.ts -g M27 --reporter=list
+[WebServer] Reset ghostel_test
+[WebServer] Ghostel server ready on http://127.0.0.1:2595
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium] › e2e/voice.spec.ts:159:1 › the meeting is full screen like Zoom, with a chat only the people at the table see (M27) (1.5m)
+  ✓  2 [chromium] › e2e/voice.spec.ts:242:1 › phone: the meeting fills the screen with a Zoom-style toolbar and a chat sheet (M27) (16.7s)
+
+
+  1) [chromium] › e2e/voice.spec.ts:159:1 › the meeting is full screen like Zoom, with a chat only the people at the table see (M27) 
+
+    Test timeout of 90000ms exceeded.
+
+    Error Context: test-results/voice-the-meeting-is-full--0811e-eople-at-the-table-see-M27--chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-the-meeting-is-full--0811e-eople-at-the-table-see-M27--chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-the-meeting-is-full--0811e-eople-at-the-table-see-M27--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e/voice.spec.ts:159:1 › the meeting is full screen like Zoom, with a chat only the people at the table see (M27) 
+  1 passed (2.4m)
+# exit code: 1
+
+# Run 1 above: every assertion passed (trace), then the 90 s test timeout hit while closing the contexts. The test is now test.slow(). Run 2:
+# 2026-11-28 11:31:56 +0700 — load: 2.29 6.26 6.04
+Running 6 tests using 1 worker
+  ✓  1 [chromium] › e2e/present.spec.ts:100:1 › a guest asks to show PDF slides, the owner allows it, everyone at the table follows the pages (32.4s)
+  ✘  2 [chromium] › e2e/present.spec.ts:142:1 › the owner shares a screen at the table; a seated guest sees it live; standing up ends it (1.5m)
+  ✓  3 [chromium] › e2e/voice.spec.ts:49:1 › a room's meeting is its long table: sit to join (mic and camera only after a click), stand to leave (1.5m)
+  ✓  4 [chromium] › e2e/voice.spec.ts:129:1 › tables in Ghoul's Diner: sit down for a table call, stand up to leave it (28.6s)
+  ✓  5 [chromium] › e2e/voice.spec.ts:159:1 › the meeting is full screen like Zoom, with a chat only the people at the table see (M27) (33.8s)
+  ✓  6 [chromium] › e2e/voice.spec.ts:244:1 › phone: the meeting fills the screen with a Zoom-style toolbar and a chat sheet (M27) (5.8s)
+  1 failed
+  5 passed (5.1m)
+# exit code: 1
+# load at end: 47.29 54.30 29.97
+
+# Run 2: the screen share test timed out on a screenshot while the load rose to 54. The 3D hotel now stops rendering while the full-screen meeting covers it (frameloop never). Run 3:
+# 2026-11-28 11:51:12 +0700 — load: 4.68 10.07 16.65
+Running 9 tests using 1 worker
+  ✓  1 [chromium] › e2e/mobile.spec.ts:33:1 › phone portrait: stick and action button; the action button calls the elevator (6.5s)
+  ✓  2 [chromium] › e2e/mobile.spec.ts:51:1 › phone landscape: creator, lobby HUD, panels and chat all fit the short screen (56.8s)
+  ✓  3 [chromium] › e2e/mobile.spec.ts:102:1 › a physical gamepad walks the character, A does the action, B closes the panel (25.7s)
+  ✓  4 [chromium] › e2e/present.spec.ts:100:1 › a guest asks to show PDF slides, the owner allows it, everyone at the table follows the pages (15.4s)
+  ✓  5 [chromium] › e2e/present.spec.ts:142:1 › the owner shares a screen at the table; a seated guest sees it live; standing up ends it (34.8s)
+  ✓  6 [chromium] › e2e/voice.spec.ts:49:1 › a room's meeting is its long table: sit to join (mic and camera only after a click), stand to leave (35.1s)
+  ✓  7 [chromium] › e2e/voice.spec.ts:129:1 › tables in Ghoul's Diner: sit down for a table call, stand up to leave it (15.6s)
+  ✓  8 [chromium] › e2e/voice.spec.ts:159:1 › the meeting is full screen like Zoom, with a chat only the people at the table see (M27) (1.4m)
+  ✓  9 [chromium] › e2e/voice.spec.ts:244:1 › phone: the meeting fills the screen with a Zoom-style toolbar and a chat sheet (M27) (7.7s)
+  9 passed (4.8m)
+# exit code: 0
+# load at end: 34.62 27.84 23.21
+
+# Run 4, after moving Leave to the top bar on phones and scaling the costume badge with the tile:
+# 2026-11-28 12:02:41 +0700 — load: 3.28 9.63 15.65
+Running 6 tests using 1 worker
+  ✓  1 [chromium] › e2e/present.spec.ts:100:1 › a guest asks to show PDF slides, the owner allows it, everyone at the table follows the pages (26.8s)
+  ✓  2 [chromium] › e2e/present.spec.ts:142:1 › the owner shares a screen at the table; a seated guest sees it live; standing up ends it (29.1s)
+  ✓  3 [chromium] › e2e/voice.spec.ts:49:1 › a room's meeting is its long table: sit to join (mic and camera only after a click), stand to leave (19.3s)
+  ✘  4 [chromium] › e2e/voice.spec.ts:129:1 › tables in Ghoul's Diner: sit down for a table call, stand up to leave it (26.1s)
+  ✓  5 [chromium] › e2e/voice.spec.ts:159:1 › the meeting is full screen like Zoom, with a chat only the people at the table see (M27) (38.3s)
+  ✓  6 [chromium] › e2e/voice.spec.ts:244:1 › phone: the meeting fills the screen with a Zoom-style toolbar and a chat sheet (M27) (4.6s)
+    Error: expect(locator).toHaveText(expected) failed
+    Error: element(s) not found
+  1 failed
+  5 passed (2.6m)
+# exit code: 1
+# load at end: 15.63 13.36 16.26
+
+# Run 4's Diner failure was on the walk to the chair (door-prompt gone), before any meeting; the same test failed that way under load before M27 (M26 tasks). Re-run alone:
+# 2026-11-28 12:11:38 +0700 — load: 1.74 5.11 11.12
+Running 3 tests using 1 worker
+  ✓  1 [chromium] › e2e/voice.spec.ts:129:1 › tables in Ghoul's Diner: sit down for a table call, stand up to leave it (13.9s)
+  ✘  2 [chromium] › e2e/voice.spec.ts:129:1 › tables in Ghoul's Diner: sit down for a table call, stand up to leave it (42.8s)
+  ✓  3 [chromium] › e2e/voice.spec.ts:129:1 › tables in Ghoul's Diner: sit down for a table call, stand up to leave it (15.0s)
+    Error: expect(locator).toHaveText(expected) failed
+  1 failed
+  2 passed (1.8m)
+# exit code: 1

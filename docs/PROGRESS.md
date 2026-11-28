@@ -1,5 +1,7 @@
 # Progress
 
+**28 milestones done.** The demo video (`submission/ghostel-demo.mp4`, 2:28) is rendered. Latest entry at the bottom of this file.
+
 | # | Milestone | Status |
 | --- | --- | --- |
 | 1 | Low-poly character creation and guest name | Done 2026-11-07 |
@@ -298,3 +300,27 @@ The owner deployed Ghostel at https://ghostel.fldev.co.id (behind Cloudflare). A
 - The owner's friend on an iPhone saw no camera and heard nothing. The main cause between mobile data and Wi-Fi is the missing TURN relay on the VPS (M22, a deployment step).
 - Code fix for iPhones: remote voices whose autoplay Safari refuses are started on the next tap. Ghostel also listens to `touchend` and `click`, which WebKit needs for user activation.
 - A first, broader attempt broke two call E2E tests. An A/B control and a bisect found the cause, and the narrower fix passes (see the M26 `tasks.md`).
+
+## 2026-11-28 — Milestone 27: full-screen, Zoom-style meeting with its own chat (spec `m27-zoom-meeting`, owner request)
+
+- Sitting at a table opens a full-screen meeting in Zoom's look:
+  - gallery of 16:9 tiles with a green active-speaker frame and the costume badge
+  - a filmstrip above a shared screen
+  - bottom toolbar: Mute, Start Video, Participants, Chat, Present, Hotel, and a red Leave
+  - Chat and Participants sidebars
+  - "Hotel" folds it to show the 3D hotel, which stops rendering while the meeting covers it
+- New meeting chat: only the people in that call receive it, it is never shown as speech bubbles, and nothing is stored (Zoom's default). The server test proves outsiders get nothing.
+- Checks: typecheck, 138 + 12 unit tests, 104 integration tests and the build pass. Call, presentation and phone specs passed 9 of 9 in one run. The Diner table walk stays flaky under load (see the M27 `tasks.md`).
+
+## 2026-11-28 — Milestone 28: demo video (Remotion) (spec `m28-demo-video`, owner request)
+
+The 2:28 demo video for the Kiroween 2026 competition, made with Remotion and `@remotion/three`. It includes the intro (M21), 8 chapters with 3D motion (flying cards, floating screens, animated labels timed to the voice, floor panel, progress bar), chapter 8 "Built with Kiro" (the real `.kiro/` folder, guard hook log, test counts), background music from Ghostel's own themes synthesized offline (lobby waltz, floor themes, room, diner swing) and ducked under the voice, burned-in subtitles (word-level timing from whisper.cpp), and the outro. The owner's 9 voice-over recordings (116 s total) were normalized to −16 LUFS and transcribed with whisper.cpp for subtitle timing. The meeting clip was trimmed (0:03–0:19 only, before the YouTube share) and cropped (no bookmarks, menu bar or Dock). The video is 2:28 (under 3 minutes), 1920×1080 at 30 fps, H.264+AAC, −16.7 LUFS integrated. Subtitles are also in `submission/ghostel-demo.en.srt` for YouTube.
+
+**Files:** `submission/ghostel-demo.mp4`, `submission/ghostel-demo.en.srt`, `submission/video/src/demo/`, `submission/video/scripts/{prepare-demo,make-demo-music,make-srt,synth}.ts`  
+**Spec:** `.kiro/specs/m28-demo-video/` (written before the code)  
+**Evidence:** `docs/evidence/render-demo-m28.log` (exit code 0)  
+**Checks:**
+- Typecheck: `submission/video/`: exit 0
+- Render: `pnpm --filter @ghostel/video render:demo` → `submission/ghostel-demo.mp4` (52 MB, 2:28, 1920×1080, 30 fps, H.264+AAC, −16.7 LUFS integrated), render log exit 0
+- Stills: 14 review frames extracted, all chapters checked
+- Subtitles: 65 cues in `submission/ghostel-demo.en.srt` match the burned-in subs

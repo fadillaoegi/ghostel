@@ -206,6 +206,10 @@ function LobbyView({ client, profile, onProfile }: { client: PresenceClient; pro
   const callState = useCall(call);
   const selfView = presence.players.find((p) => p.id === presence.selfId);
   const seated = selfView?.seat ?? null;
+  // M27: the meeting is full screen while seated; "Hotel" folds it. Sitting down again opens it full screen.
+  const [meetingFolded, setMeetingFolded] = useState(false);
+  useEffect(() => setMeetingFolded(false), [seated?.table, sceneKey]);
+  const meetingFull = Boolean(seated && callState.call && !meetingFolded);
 
   const voiceMarks = new Map<string, VoiceMark>();
   for (const m of callState.call?.members ?? []) {
@@ -388,6 +392,7 @@ function LobbyView({ client, profile, onProfile }: { client: PresenceClient; pro
         doors={presence.doors}
         onStand={stand}
         screen={presentation ? stageSource : null}
+        paused={meetingFull}
       />
       <div key={sceneKey} className="scene-fade" aria-hidden />
 
@@ -438,6 +443,11 @@ function LobbyView({ client, profile, onProfile }: { client: PresenceClient; pro
       {inRoom && place.owner && seated && <PresentRequests requests={presence.presentRequests} presence={client} />}
       {seated && callState.call && (
         <MeetingView
+          folded={meetingFolded}
+          onFold={setMeetingFolded}
+          chat={presence.callChat}
+          chatNotice={presence.notice?.text ?? null}
+          onSendChat={(text) => client.sendCallChat(text)}
           stage={inRoom ? (stage ?? undefined) : undefined}
           call={call}
           state={callState}
@@ -446,24 +456,17 @@ function LobbyView({ client, profile, onProfile }: { client: PresenceClient; pro
           title={place.kind === "room" ? `${place.room.floor}${place.room.slot} · ${place.room.name}` : `Table ${seated.table.replace("t", "")} · ${floorName(floor ?? 1)}`}
           onStand={stand}
           extraControls={
-            <>
-              {place.kind === "room" && (
-                <PresentControls
-                  roomId={place.room.id}
-                  view={presentation}
-                  selfId={presence.selfId}
-                  owner={place.owner}
-                  call={call}
-                  state={callState}
-                  presence={client}
-                />
-              )}
-              {touch && (
-                <button type="button" className="btn btn--ghost call-btn hud-icon" onClick={() => setChatOpen(true)} aria-label={unread ? `Open chat, ${unread} unread` : "Open chat"}>
-                  💬{unread > 0 && <span className="badge">{unread}</span>}
-                </button>
-              )}
-            </>
+            place.kind === "room" ? (
+              <PresentControls
+                roomId={place.room.id}
+                view={presentation}
+                selfId={presence.selfId}
+                owner={place.owner}
+                call={call}
+                state={callState}
+                presence={client}
+              />
+            ) : undefined
           }
         />
       )}
@@ -548,7 +551,7 @@ function LobbyView({ client, profile, onProfile }: { client: PresenceClient; pro
         </p>
       )}
 
-      {!touch && <div className="hud-chat">{chat("docked")}</div>}
+      {!touch && !meetingFull && <div className="hud-chat">{chat("docked")}</div>}
 
       <footer className="hud hud-bottom">
         {touch ? (

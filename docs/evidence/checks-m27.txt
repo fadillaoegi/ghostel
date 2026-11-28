@@ -1,0 +1,18 @@
+# 2026-11-28 12:14:44 +0700 — $ pnpm typecheck
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+# exit code: 0
+
+# 2026-11-28 12:14:50 +0700 — $ pnpm test
+ Test Files  13 passed (13)
+      Tests  138 passed (138)
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+ Test Files  14 passed (14)
+      Tests  104 passed (104)
+# exit code: 0
+
+# 2026-11-28 12:16:25 +0700 — $ pnpm build
+
+⚡ Done in 22ms
+# exit code: 0

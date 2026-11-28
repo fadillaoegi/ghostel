@@ -765,3 +765,50 @@ New screenshots: `desktop-pairs-board.png`, `desktop-pairs-podium.png`, `phone-p
   - The final fix retries only refused elements. Every run, including the failing ones, is in `docs/evidence/test-e2e-ios-audio-prime.txt`.
   - The spec was written after the first attempt; it says so at the top.
 - **Process slip:** one test command waited 27 minutes for low load inside a single tool call and hit the 30-minute limit. The killed run left its E2E server on :2595 (PID 12945/12947). Kiro found it on the next run's port error and stopped it.
+
+### Session 4, continued — 2026-11-25 to 2026-11-28: Milestone 27 (Zoom-style meeting)
+
+- **Prompt (owner, Indonesian; the screenshot reached Kiro only as a generic PNG icon):** make the meeting full screen, really like Zoom, with the meeting chat inside the meeting screen, identical to Zoom so Zoom users are not surprised.
+- **Kiro's choices, stated in the spec:**
+  - A real meeting chat for the call's members only. Showing the room or floor chat inside the meeting would have looked private while everyone on the floor could read it.
+  - No chat history, as in Zoom's default.
+  - Zoom's labels (Start Video, Leave), and Zoom's dark palette instead of Ghostel's purple inside the meeting.
+- **Spec first:** `.kiro/specs/m27-zoom-meeting/`. `product.md` and `security.md` were updated before the code.
+- **Environment:** the shell's default Node had moved to 24.22.3 without pnpm. Kiro ran its commands with Node 24.15.0's pnpm by prefixing `PATH` per command, and did not change the owner's nvm setup.
+- **Findings during testing:**
+  - The first desktop run passed every assertion and then hit the 90 s limit, so the test got `test.slow()`.
+  - Under a load of 54 the screen share test stalled on a screenshot. Kiro paused the 3D scene behind the full-screen meeting (`frameloop="never"`), and the next run passed 9 of 9.
+  - The Diner table walk failed in 1 of 3 repeats, before any meeting existed. That is the same flaky walk seen in M26, and Kiro recorded it rather than retrying until green.
+- **Results:** see the M27 `tasks.md`.
+- **Process slip:** Kiro updated the test count in `README.md` (103 → 104) with `sed -i` in a shell command instead of the edit tool. The change is one number and was checked with grep afterwards.
+
+### Session 4 — 2026-11-28: voice-over script and the demo video (M28)
+
+**Voice-over script:**
+- **Prompt (owner, Indonesian):** write the voice-over text for the demo video according to the rules, based on the footage he will use in `submission/`.
+- **Kiro's checks:**
+  - It listed every clip with ffprobe (13 files, including the owner's two new recordings) and looked at contact sheets of the new ones.
+  - It found that the owner's presentation clips share a commercial YouTube music video (not allowed by the rules), show personal bookmarks and the macOS Dock, and show the pre-M27 meeting look.
+- **Output:** `submission/VOICEOVER.md`, a 2:52 timeline with a clip and in/out times per row, the voice-over (about 330 words), the source of every claim, and the fixes needed before the meeting clips can be used. The script names no other category, since Ghostel is entered in Costume Contest only.
+
+**The demo video (M28):**
+- **Prompt (owner, Indonesian):** make the demo video, within the competition's length limit, with informative 3D motion. All footage and the voice-over are in `submission/`. Add background music that fits the app's theme. Add subtitles. Make it as informative as possible, so viewers understand easily. Use Remotion.
+- **Kiro's design:**
+  - The owner had recorded 9 voice-over files (116 s total). Kiro checked their loudness and transcribed them with whisper.cpp (Homebrew, `ggml-base.en.bin` model) for word-level subtitle timing, correcting product names ("Ghostel", "Jack O'Bot").
+  - 8 chapters (one per voice-over file 1–8), intro and outro. Each chapter opens with a 3D card flying through the graveyard, then its body with a floating screen (the footage), animated labels timed to the voice, the floor panel (chapter 4), a progress bar and burned-in subtitles.
+  - Chapter 8 "Built with Kiro": a motion graphic of the real `.kiro/` folder (26 specs, 7 steering files, 3 hooks), the real guard hook log line, and the real test counts (254 unit+integration, 33 browser).
+  - Background music from the app's own themes (lobby waltz, floor themes, room, diner swing), synthesized offline with the app's instrument and accompaniment recipes, ducked under the voice.
+  - Meeting clip: only 0:03–0:19 (before the YouTube share), cropped to the app (no bookmarks, menu bar or Dock), 30 fps, no sound. The script marks it "Live site · two real guests".
+  - Total: 2:28 (4,435 frames), under 3 minutes.
+- **Code written:**
+  - M28 spec (requirements, design, tasks) in `.kiro/specs/m28-demo-video/` before the code
+  - `scripts/prepare-demo.ts`: APFS clones of footage, the POV crop, voice-over loudness normalization (ffmpeg `loudnorm` to −16 LUFS), whisper captions
+  - `src/demo/timeline.ts` (pure): chapters, shots, callouts, subtitle cues, voice windows for ducking
+  - `ChapterCard.tsx` (3D card with `@remotion/three`), `parts.tsx` (Screen, Callouts, FloorPanel, Subtitles, ProgressBar), `KiroScene.tsx` (the .kiro/ folder), `Demo.tsx` (the composition)
+  - `scripts/synth.ts`: extracted from `make-audio.ts` (M21) for reuse by both the intro/outro and the demo music
+  - `scripts/make-audio.ts`: refactored to use `synth.ts`
+  - `scripts/make-demo-music.ts`: renders 136 s of Ghostel's themes offline, section by section along the timeline, with crossfades and whooshes
+  - `scripts/make-srt.ts`: writes `submission/ghostel-demo.en.srt` from the timeline's cues
+- **Render:** `pnpm --filter @ghostel/video render:demo` → `submission/ghostel-demo.mp4` (52 MB, 2:28, 1920×1080, 30 fps, H.264+AAC, −16.7 LUFS integrated). Render log saved to `docs/evidence/render-demo-m28.log` (exit code 0).
+- **Tools used:** whisper.cpp (Homebrew `whisper-cli`), ffmpeg, ffprobe, Remotion, `@remotion/three`, Node 24, TypeScript strict.
+- **Time saved:** Kiro designed the timeline data flow, wrote 10 new files (spec, scripts, components), refactored the audio synthesis for reuse, transcribed 9 voice-over files with whisper, rendered 14 review stills to check the layout before the full render, and delivered a 2:28 video under the 3-minute limit in one session. Estimated manual effort: 2–3 days.

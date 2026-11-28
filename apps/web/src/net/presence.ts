@@ -36,6 +36,8 @@ export interface PresenceSnapshot {
   chatMore: boolean;
   /** A chat_older request is on its way. */
   chatLoading: boolean;
+  /** M27: the meeting chat of the call we are in (only since we joined; empty outside a call). */
+  callChat: readonly ChatLine[];
   /** Lobby or the room we are in (null until the first welcome). */
   place: Place | null;
   /** Why the last room entry failed (cleared when an entry succeeds). */
@@ -58,6 +60,8 @@ export interface PresenceSnapshot {
 export type CallEvent = Extract<ServerMessage, { t: "call" | "signal" }>;
 
 const MAX_CHAT_LINES = CHAT_HISTORY + 100;
+/** Meeting chat lines kept while in a call (M27). */
+const MAX_CALL_CHAT = 200;
 const BUBBLE_MS = 6000;
 const NOTICE_MS = 4000;
 
@@ -78,6 +82,7 @@ export class PresenceClient {
     historyMark: null,
     chatMore: false,
     chatLoading: false,
+    callChat: [],
     place: null,
     enterError: null,
     info: null,
@@ -100,6 +105,8 @@ export class PresenceClient {
   /** Set by CallClient. Messages arriving before it exists are kept until it does. */
   callHandler: ((event: CallEvent) => void) | null = null;
   private lastCall: Extract<ServerMessage, { t: "call" }> | null = null;
+  /** Table of the call the meeting chat belongs to (M27). */
+  private callChatTable: string | null = null;
 
   /** Called when the server moves our own character (welcome spawn or correction). */
   onSelfTeleport: ((x: number, z: number, ry: number | null) => void) | null = null;
@@ -155,6 +162,13 @@ export class PresenceClient {
 
   sendCall(msg: { t: "media"; mic: boolean; cam: string | null; screen: string | null } | { t: "signal"; to: string; data: unknown }): void {
     if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(msg));
+  }
+
+  /** M27: a meeting chat message; the server delivers it to our call only and echoes it back. */
+  sendCallChat(text: string): boolean {
+    if (this.ws?.readyState !== WebSocket.OPEN) return false;
+    this.ws.send(JSON.stringify({ t: "call_chat", text }));
+    return true;
   }
 
   sendPresent(
@@ -234,6 +248,7 @@ export class PresenceClient {
         this.retry = 0;
         // A new scene (or a reconnect) leaves the old call; the server sends the new one right after.
         this.lastCall = null;
+        this.callChatTable = null;
         this.callHandler?.({ t: "call", call: null });
         this.epoch = msg.epoch;
         this.players.clear();
@@ -249,6 +264,7 @@ export class PresenceClient {
           historyMark: chat.at(-1)?.id ?? null,
           chatMore: msg.chatMore,
           chatLoading: false,
+          callChat: [],
           place: msg.place,
           enterError: null,
           game: msg.game ? { view: msg.game, receivedAt: performance.now() } : null,
@@ -370,7 +386,15 @@ export class PresenceClient {
       }
       case "call":
         this.lastCall = msg;
+        // M27: the meeting chat belongs to one call; leaving it or moving to another table empties it.
+        if (msg.call === null || msg.call.table !== this.callChatTable) {
+          this.callChatTable = msg.call?.table ?? null;
+          if (this.snapshot.callChat.length > 0) this.publish({ callChat: [] });
+        }
         this.callHandler?.(msg);
+        break;
+      case "call_chat":
+        this.publish({ callChat: [...this.snapshot.callChat, { kind: "chat" as const, id: `m${msg.msg.id}`, msg: msg.msg }].slice(-MAX_CALL_CHAT) });
         break;
       case "signal":
         this.callHandler?.(msg);

@@ -200,22 +200,23 @@ test("the owner shares a screen at the table; a seated guest sees it live; stand
   await vic.page.getByRole("button", { name: "Show meeting" }).click();
   await expect(vic.page.getByTestId("meeting")).not.toHaveClass(/meeting--folded/);
 
-  // With the camera on, the tiles under the stage keep the camera's 4:3 shape (not squashed into a flat strip).
+  // With the camera on, the tiles in the filmstrip above the shared screen keep Zoom's 16:9 shape (M27), and
+  // the camera fills them (cover).
   await vic.page.bringToFront();
-  await vic.page.getByRole("button", { name: "Turn camera on" }).click();
+  await vic.page.getByRole("button", { name: "Start Video" }).click();
   const ownTile = vic.page.getByTestId("meeting-tile").filter({ hasText: "(you)" });
   await expect(ownTile).toHaveAttribute("data-cam", "on");
   for (const tile of await vic.page.getByTestId("meeting-tile").all()) {
     const box = (await tile.boundingBox())!;
-    expect(box.width / box.height).toBeGreaterThan(1.28);
-    expect(box.width / box.height).toBeLessThan(1.39);
+    expect(box.width / box.height).toBeGreaterThan(1.7);
+    expect(box.width / box.height).toBeLessThan(1.85);
   }
   expect(await ownTile.locator("video").evaluate((v) => getComputedStyle(v).objectFit)).toBe("cover");
   await vic.page.waitForTimeout(900);
   await vic.page.screenshot({ path: `${SHOTS}/desktop-present-meeting-camera.png` });
 
-  // The presenter stands up: she leaves the meeting, so her presentation ends for everyone (M20).
-  await olga.page.getByRole("button", { name: "Stand up" }).click();
+  // The presenter leaves the meeting (stands up), so her presentation ends for everyone (M20).
+  await olga.page.getByRole("button", { name: "Leave", exact: true }).click();
   await expect(olga.page.getByTestId("meeting-hint")).toBeVisible();
   await expect(vic.page.getByTestId("shared-screen")).toHaveCount(0);
   await expect(vic.page.getByTestId("meeting-count")).toHaveText("1 person");

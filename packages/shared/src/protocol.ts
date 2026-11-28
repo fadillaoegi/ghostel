@@ -44,6 +44,8 @@ export const clientMessageSchema = z.discriminatedUnion("t", [
   // Call media state; stream ids let others tell the camera from a screen share.
   z.strictObject({ t: z.literal("media"), mic: z.boolean(), cam: streamIdSchema.nullable(), screen: streamIdSchema.nullable() }),
   z.strictObject({ t: z.literal("signal"), to: z.string().min(1).max(32), data: voiceSignalDataSchema }),
+  // M27: meeting chat, to the sender's call only (the real length limit is validateChat, as for "chat").
+  z.strictObject({ t: z.literal("call_chat"), text: z.string().max(1000) }),
   // Presentations: anyone seated at a room's long table may ask; only the owner, seated, decides (checked on the server, M20).
   z.strictObject({ t: z.literal("present_request"), mode: z.enum(PRESENT_MODES) }),
   z.strictObject({ t: z.literal("present_decide"), id: z.string().min(1).max(32), allow: z.boolean() }),
@@ -118,6 +120,8 @@ export type ServerMessage =
   | { t: "chat_page"; before: string; msgs: ChatMessage[]; more: boolean }
   /** A new chat day (00:00 WIB): every channel's chat was emptied. */
   | { t: "chat_reset" }
+  /** M27: a message in the meeting chat of the call you are in (only call members receive it). */
+  | { t: "call_chat"; msg: ChatMessage }
   | { t: "enter_failed"; code: EnterFailCode; message: string }
   /** Room settings changed while you are inside. */
   | { t: "room"; room: PublicRoom }

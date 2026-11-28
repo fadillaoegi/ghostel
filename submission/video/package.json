@@ -11,6 +11,10 @@
     "render:intro": "remotion render src/index.ts Intro ../ghostel-intro.mp4 --gl=angle --crf=18",
     "render:outro": "remotion render src/index.ts Outro ../ghostel-outro.mp4 --gl=angle --crf=18",
     "render": "pnpm audio && pnpm render:intro && pnpm render:outro",
+    "prepare:demo": "tsx scripts/prepare-demo.ts",
+    "music:demo": "tsx scripts/make-demo-music.ts",
+    "srt:demo": "tsx scripts/make-srt.ts",
+    "render:demo": "pnpm audio && pnpm prepare:demo && pnpm music:demo && pnpm srt:demo && remotion render src/index.ts Demo ../ghostel-demo.mp4 --gl=angle --crf=18",
     "still": "remotion still src/index.ts --gl=angle",
     "typecheck": "tsc -p tsconfig.json"
   },

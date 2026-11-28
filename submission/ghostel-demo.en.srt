@@ -1,0 +1,259 @@
+1
+00:00:08,900 --> 00:00:10,733
+Video calls are great for meetings,
+
+2
+00:00:10,733 --> 00:00:12,367
+but terrible for hanging out.
+
+3
+00:00:12,367 --> 00:00:14,267
+There's nowhere to wander,
+
+4
+00:00:14,267 --> 00:00:16,067
+nothing to discover,
+
+5
+00:00:16,067 --> 00:00:17,700
+no reason to stay.
+
+6
+00:00:17,700 --> 00:00:20,200
+So, we built a place instead.
+
+7
+00:00:20,200 --> 00:00:21,533
+Welcome to Ghostel,
+
+8
+00:00:21,533 --> 00:00:24,033
+a haunted hotel in your browser.
+
+9
+00:00:26,233 --> 00:00:28,700
+No account, no download,
+
+10
+00:00:28,700 --> 00:00:29,633
+pick a name,
+
+11
+00:00:29,633 --> 00:00:31,233
+dress up as a vampire,
+
+12
+00:00:31,233 --> 00:00:33,600
+a werewolf, or Frankenstein's Monster,
+
+13
+00:00:33,600 --> 00:00:34,800
+and check in.
+
+14
+00:00:34,800 --> 00:00:37,100
+Everything you see is built in code
+
+15
+00:00:37,100 --> 00:00:39,000
+from simple 3D shapes.
+
+16
+00:00:41,267 --> 00:00:42,800
+Every guest you meet is a real
+
+17
+00:00:42,800 --> 00:00:44,833
+person, moving in real time.
+
+18
+00:00:44,833 --> 00:00:46,333
+The server checks every step,
+
+19
+00:00:46,333 --> 00:00:48,567
+so nobody can teleport or walk through
+
+20
+00:00:48,567 --> 00:00:49,067
+walls.
+
+21
+00:00:49,067 --> 00:00:50,767
+Say hi and your words float above
+
+22
+00:00:50,767 --> 00:00:52,600
+your head and in the chat.
+
+23
+00:00:55,100 --> 00:00:57,267
+Take the elevator to five floors,
+
+24
+00:00:57,267 --> 00:00:59,200
+a hall of portraits whose eyes follow
+
+25
+00:00:59,200 --> 00:01:01,067
+you, a moonlit greenhouse,
+
+26
+00:01:01,067 --> 00:01:02,533
+a diner where you can order a
+
+27
+00:01:02,533 --> 00:01:04,933
+midnight snack, and a rooftop graveyard above
+
+28
+00:01:04,933 --> 00:01:06,233
+the city lights.
+
+29
+00:01:06,433 --> 00:01:09,000
+Every floor has its own original music,
+
+30
+00:01:09,000 --> 00:01:11,100
+played live in your browser.
+
+31
+00:01:13,333 --> 00:01:15,567
+But Ghostel isn't just for wandering.
+
+32
+00:01:15,567 --> 00:01:16,800
+Sit down at a table,
+
+33
+00:01:16,800 --> 00:01:18,367
+and the hotel turns into a video
+
+34
+00:01:18,367 --> 00:01:20,600
+meeting with the people at that table.
+
+35
+00:01:20,600 --> 00:01:22,400
+And only them.
+
+36
+00:01:22,400 --> 00:01:24,733
+Your microphone and camera stay off until
+
+37
+00:01:24,733 --> 00:01:25,267
+you click.
+
+38
+00:01:25,267 --> 00:01:26,000
+In a room,
+
+39
+00:01:26,000 --> 00:01:28,200
+the owner can let a guest present.
+
+40
+00:01:28,200 --> 00:01:29,467
+Share a screen,
+
+41
+00:01:29,467 --> 00:01:31,400
+play a video with its sound,
+
+42
+00:01:31,400 --> 00:01:33,833
+or flip through PDF slides together.
+
+43
+00:01:36,167 --> 00:01:37,533
+Bored of talking,
+
+44
+00:01:37,533 --> 00:01:40,467
+play Pumpkin Trivia or Monster Pairs together,
+
+45
+00:01:40,467 --> 00:01:42,867
+or against Jack O'Bot when you're alone.
+
+46
+00:01:42,867 --> 00:01:44,633
+Both games run on one small game
+
+47
+00:01:44,633 --> 00:01:46,533
+kit and the server keeps the score
+
+48
+00:01:46,533 --> 00:01:47,600
+honest.
+
+49
+00:01:49,833 --> 00:01:51,167
+And keep exploring,
+
+50
+00:01:51,167 --> 00:01:53,400
+there's a 1987 terminal with a text
+
+51
+00:01:53,400 --> 00:01:55,167
+adventure in the lobby and a mirror
+
+52
+00:01:55,167 --> 00:01:57,367
+upstairs that turns your webcam into a
+
+53
+00:01:57,367 --> 00:02:00,100
+ghost without sending your image anywhere.
+
+54
+00:02:02,433 --> 00:02:04,167
+Ghostel was built with Kiro.
+
+55
+00:02:04,167 --> 00:02:06,267
+Almost every feature started as a spec
+
+56
+00:02:06,267 --> 00:02:07,700
+with requirements, design,
+
+57
+00:02:07,700 --> 00:02:09,500
+and tasks in the repo.
+
+58
+00:02:09,500 --> 00:02:11,800
+Steering files hold our product and security
+
+59
+00:02:11,800 --> 00:02:13,900
+rules and hooks keep the agent in
+
+60
+00:02:13,900 --> 00:02:15,800
+line, like the one that blocks Git
+
+61
+00:02:15,800 --> 00:02:16,133
+commands.
+
+62
+00:02:16,133 --> 00:02:18,900
+More than 250 automated tests run against
+
+63
+00:02:18,900 --> 00:02:20,333
+a real database.
+
+64
+00:02:25,067 --> 00:02:26,333
+Check in, hang out,
+
+65
+00:02:26,333 --> 00:02:27,567
+play till dawn!

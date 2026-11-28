@@ -39,3 +39,11 @@ Ghostel is a virtual, low-poly 3D haunted hotel. Tagline (working): "Check in. H
 8. If time allows: a second game or proximity voice. (Second game: Monster Pairs, M17.)
 
 Owner-requested milestones added later (specs in `.kiro/specs/`): M8 floors and music, M9 room doors, night city and monster variety, M10 Ghoul's Diner and the rooftop on floor 5, M11 phone gamepad and landscape, M12 seats, table calls and the meeting view, M13 camera, M14 presentations (screen share and PDF slides), M15 provable Kiro workflow, M16 Haunted Mirror (Frankenstein echo) and Night Desk terminal (Resurrection echo), M17 Ghostel Game Kit and Monster Pairs (Skeleton Crew echo), M18 brighter lighting, M19 smoother frame rate, M20 room meetings at the long table, M21 demo video intro and outro (Remotion, `submission/`).
+
+## Meeting view (owner, 2026-11-25, M27)
+- While seated, the meeting is full screen and looks and behaves like Zoom, so Zoom users are not surprised:
+  - a gallery of 16:9 tiles with an active-speaker border, and a filmstrip above a shared screen
+  - a bottom toolbar: Mute, Start Video, Participants, Chat, Share or Present, Hotel, and a red Leave (= stand up)
+  - a right sidebar for Chat or Participants
+- "Hotel" folds the meeting to show the 3D hotel.
+- The meeting has its own chat, seen only by the people in that call. As in Zoom's default, you see the messages sent while you are in the meeting; nothing is kept after you leave.
